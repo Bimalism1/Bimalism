@@ -1,0 +1,811 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NEET Biology Chapters Overview</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #e4efe9 100%);
+            color: #2c3e50;
+            line-height: 1.6;
+            padding-bottom: 40px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        header {
+            background: linear-gradient(to right, #2c3e50, #4a7b8c);
+            color: white;
+            padding: 25px 0;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+        
+        .logo {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .logo i {
+            font-size: 2.8rem;
+            color: #7ac0d3;
+        }
+        
+        .logo h1 {
+            font-size: 2.2rem;
+            font-weight: 700;
+        }
+        
+        .logo p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+        
+        .search-box {
+            display: flex;
+            justify-content: center;
+            margin: 20px 0;
+        }
+        
+        .search-box input {
+            width: 100%;
+            max-width: 500px;
+            padding: 14px 20px;
+            border: none;
+            border-radius: 50px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            font-size: 1rem;
+            outline: none;
+        }
+        
+        .chapters-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+            margin-top: 40px;
+        }
+        
+        .chapter-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.06);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+        
+        .chapter-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 25px rgba(0, 0, 0, 0.1);
+        }
+        
+        .card-header {
+            background: linear-gradient(to right, #4a7b8c, #7ac0d3);
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+        
+        .chapter-number {
+            font-size: 0.9rem;
+            opacity: 0.9;
+            margin-bottom: 5px;
+        }
+        
+        .card-header h3 {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+        }
+        
+        .card-body {
+            padding: 20px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .card-body p {
+            margin-bottom: 20px;
+            color: #34495e;
+        }
+        
+        .key-points {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            flex-grow: 1;
+        }
+        
+        .key-points h4 {
+            margin-bottom: 10px;
+            color: #2c3e50;
+            border-bottom: 1px solid #eaecee;
+            padding-bottom: 8px;
+        }
+        
+        .key-points ul {
+            list-style-type: none;
+            padding-left: 5px;
+        }
+        
+        .key-points li {
+            padding: 6px 0;
+            display: flex;
+            align-items: flex-start;
+        }
+        
+        .key-points i {
+            color: #4a7b8c;
+            margin-right: 10px;
+            font-size: 0.8rem;
+            margin-top: 6px;
+        }
+        
+        .btn {
+            display: block;
+            text-align: center;
+            background: linear-gradient(to right, #4a7b8c, #7ac0d3);
+            color: white;
+            padding: 12px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: opacity 0.3s ease;
+        }
+        
+        .btn:hover {
+            opacity: 0.9;
+        }
+        
+        .stats {
+            display: flex;
+            justify-content: space-between;
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            margin: 40px 0;
+        }
+        
+        .stat-item {
+            text-align: center;
+            flex: 1;
+        }
+        
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #4a7b8c;
+            margin-bottom: 5px;
+        }
+        
+        .stat-label {
+            font-size: 1rem;
+            color: #7f8c8d;
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 60px;
+            color: #7f8c8d;
+            font-size: 0.9rem;
+        }
+        
+        @media (max-width: 768px) {
+            .chapters-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .stats {
+                flex-direction: column;
+                gap: 25px;
+            }
+            
+            .logo h1 {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="logo">
+                <i class="fas fa-dna"></i>
+                <h1>NEET Biology Chapters Summary</h1>
+                <p>Comprehensive overview of all 25 chapters</p>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="search-box">
+            <input type="text" placeholder="Search chapters or topics...">
+        </div>
+
+        <div class="stats">
+            <div class="stat-item">
+                <div class="stat-number">25</div>
+                <div class="stat-label">Chapters</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">4</div>
+                <div class="stat-label">Main Units</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">90%</div>
+                <div class="stat-label">NEET Weightage</div>
+            </div>
+        </div>
+
+        <div class="chapters-container">
+            <!-- Chapter 1 -->
+            <div class="chapter-card">
+                <div class="card-header">
+                    <div class="chapter-number">Chapter 1</div>
+                    <h3>The Cell</h3>
+                </div>
+                <div class="card-body">
+                    <p>Basic unit of life, cell theory, prokaryotic and eukaryotic cells, cell organelles and their functions.</p>
+                    <div class="key-points">
+                        <h4>Key Topics</h4>
+                        <ul>
+                            <li><i class="fas fa-check"></i> Cell Theory</li>
+                            <li><i class="fas fa-check"></i> Prokaryotic vs Eukaryotic Cells</li>
+                            <li><i class="fas fa-check"></i> Cell Organelles</li>
+                            <li><i class="fas fa-check"></i> Plasma Membrane</li>
+                        </ul>
+                    </div>
+                    <a href="#" class="btn">Study Notes</a>
+                </div>
+            </div>
+
+            <!-- Chapter 2 -->
+            <div class="chapter-card">
+                <div class="card-header">
+                    <div class="chapter-number">Chapter 2</div>
+                    <h3>Biomolecules</h3>
+                </div>
+                <div class="card-body">
+                    <p>Chemical constituents of living cells, carbohydrates, proteins, lipids, nucleic acids, enzymes.</p>
+                    <div class="key-points">
+                        <h4>Key Topics</h4>
+                        <ul>
+                            <li><i class="fas fa-check"></i> Carbohydrates</li>
+                            <li><i class="fas fa-check"></i> Proteins & Amino Acids</li>
+                            <li><i class="fas fa-check"></i> Nucleic Acids</li>
+                            <li><i class="fas fa-check"></i> Enzymes</li>
+                        </ul>
+                    </div>
+                    <a href="#" class="btn">Study Notes</a>
+                </div>
+            </div>
+
+            <!-- Chapter 3 -->
+            <div class="chapter-card">
+                <div class="card-header">
+                    <div class="chapter-number">Chapter 3</div>
+                    <h3>Cell Cycle & Division</h3>
+                </div>
+                <div class="card-body">
+                    <p>Phases of cell cycle, mitosis, meiosis, their stages and significance.</p>
+                    <div class="key-points">
+                        <h4>Key Topics</h4>
+                        <ul>
+                            <li><i class="fas fa-check"></i> Phases of Cell Cycle</li>
+                            <li><i class="fas fa-check"></i> Mitosis</li>
+                            <li><i class="fas fa-check"></i> Meiosis</li>
+                            <li><i class="fas fa-check"></i> Significance</li>
+                        </ul>
+                    </div>
+                    <a href="#" class="btn">Study Notes</a>
+                </div>
+            </div>
+
+            <!-- Chapter 4 -->
+            <div class="chapter-card">
+                <div class="card-header">
+                    <div class="chapter-number">Chapter 4</div>
+                    <h3>Plant Anatomy</h3>
+                </div>
+                <div class="card-body">
+                    <p>Tissues and tissue systems in plants, anatomy of root, stem, and leaf.</p>
+                    <div class="key-points">
+                        <h4>Key Topics</h4>
+                        <ul>
+                            <li><i class="fas fa-check"></i> Plant Tissues</li>
+                            <li><i class="fas fa-check"></i> Root Anatomy</li>
+                            <li><i class="fas fa-check"></i> Stem Anatomy</li>
+                            <li><i class="fas fa-check"></i> Leaf Anatomy</li>
+                        </ul>
+                    </div>
+                    <a href="#" class="btn">Study Notes</a>
+                </div>
+            </div>
+
+            <!-- Chapter 5 -->
+            <div class="chapter-card">
+                <div class="card-header">
+                    <div class="chapter-number">Chapter 5</div>
+                    <h3>Plant Physiology</h3>
+                </div>
+                <div class="card-body">
+                    <p>Photosynthesis, respiration, plant growth and development, plant hormones.</p>
+                    <div class="key-points">
+                        <h4>Key Topics</h4>
+                        <ul>
+                            <li><i class="fas fa-check"></i> Photosynthesis</li>
+                            <li><i class="fas fa-check"></i> Respiration</li>
+                            <li><i class="fas fa-check"></i> Plant Hormones</li>
+                            <li><i class="fas fa-check"></i> Transport in Plants</li>
+                        </ul>
+                    </div>
+                    <a href="#" class="btn">Study Notes</a>
+                </div>
+            </div>
+
+            <!-- Chapter 6 -->
+            <div class="chapter-card">
+                <div class="card-header">
+                    <div class="chapter-number">Chapter 6</div>
+                    <h3>Human Physiology</h3>
+                </div>
+                <div class="card-body">
+                    <p>Digestion, breathing, body fluids, circulation, excretory system, nervous system.</p>
+                    <div class="key-points">
+                        <h4>Key Topics</h4>
+                        <ul>
+                            <li><i class="fas fa-check"></i> Digestive System</li>
+                            <li><i class="fas fa-check"></i> Circulatory System</li>
+                            <li><i class="fas fa-check"></i> Nervous System</li>
+                            <li><i class="fas fa-check"></i> Excretory System</li>
+                        </ul>
+                    </div>
+                    <a href="#" class="btn">Study Notes</a>
+                </div>
+            </div>
+
+            <!-- Chapter 7 -->
+            <div class="chapter-card">
+                <div class="card-header">
+                    <div class="chapter-number">Chapter 7</div>
+                    <h3>Diversity in Living World</h3>
+                </div>
+                <div class="card-body">
+                    <p>Basis of classification, classification of plants and animals, viruses, etc.</p>
+                    <div class="key-points">
+                        <h4>Key Topics</h4>
+                        <ul>
+                            <li><i class="fas fa-check"></i> Classification Systems</li>
+                            <li><i class="fas fa-check"></i> Five Kingdoms</li>
+                            <li><i class="fas fa-check"></i> Plant Kingdom</li>
+                            <li><i class="fas fa-check"></i> Animal Kingdom</li>
+                        </ul>
+                    </div>
+                    <a href="#" class="btn">Study Notes</a>
+                </div>
+            </div>
+
+            <!-- Chapter 8 -->
+            <div class="chapter-card">
+                <div class="card-header">
+                    <div class="chapter-number">Chapter 8</div>
+                    <h3>Structural Organization in Animals</h3>
+                </div>
+                <div class="card-body">
+                    <p>Animal tissues, morphology and anatomy of different animals.</p>
+                    <div class="key-points">
+                        <h4>Key Topics</h4>
+                        <ul>
+                            <li><i class="fas fa-check"></i> Animal Tissues</li>
+                            <li><i class="fas fa-check"></i> Morphology</li>
+                            <li><i class="fas fa-check"></i> Anatomy</li>
+                            <li><i class="fas fa-check"></i> Frog Morphology</li>
+                        </ul>
+                    </div>
+                    <a href="#" class="btn">Study Notes</a>
+                </div>
+            </div>
+
+            <!-- Chapter 9 -->
+            <div class="chapter-card">
+                <div class="card-header">
+                    <div class="chapter-number">Chapter 9</div>
+                    <h3>Animal Kingdom</h3>
+                </div>
+                <div class="card-body">
+                    <p>Classification of animals, basis of classification, animal diversity.</p>
+                    <div class="key-points">
+                        <h4>Key Topics</h4>
+                        <ul>
+                            <li><i class="fas fa-check"></i> Basis of Classification</li>
+                            <li><i class="fas fa-check"></i> Classification of Animals</li>
+                            <li><i class="fas fa-check"></i> Chordates</li>
+                            <li><i class="fas fa-check"></i> Non-chordates</li>
+                        </ul>
+                    </div>
+                    <a href="#" class="btn">Study Notes</a>
+                </div>
+            </div>
+
+            <!-- Chapter 10 -->
+            <div class="chapter-card">
+                <div class="card-header">
+                    <div class="chapter-number">Chapter 10</div>
+                    <h3>Reproduction in Organisms</h3>
+                </div>
+                <div class="card-body">
+                    <p>Asexual and sexual reproduction, reproductive health.</p>
+                    <div class="key-points">
+                        <h4>Key Topics</h4>
+                        <ul>
+                            <li><i class="fas fa-check"></i> Asexual Reproduction</li>
+                            <li><i class="fas fa-check"></i> Sexual Reproduction</li>
+                            <li><i class="fas fa-check"></i> Events in Reproduction</li>
+                            <li><i class="fas fa-check"></i> Reproductive Health</li>
+                        </ul>
+                    </div>
+                    <a href="#" class="btn">Study Notes</a>
+                </div>
+            </div>
+
+            <!-- Chapter 11 -->
+            <div class="chapter-card">
+                <div class="card-header">
+                    <div class="chapter-number">Chapter 11</div>
+                    <h3>Sexual Reproduction in Flowering Plants</h3>
+                </div>
+                <div class="card-body">
+                    <p>Flower structure, pollination, fertilization, seed formation.</p>
+                    <div class="key-points">
+                        <h4>Key Topics</h4>
+                        <ul>
+                            <li><i class="fas fa-check"></i> Flower Structure</li>
+                            <li><i class="fas fa-check"></i> Pollination</li>
+                            <li><i class="fas fa-check"></i> Fertilization</li>
+                            <li><i class="fas fa-check"></i> Seed Development</li>
+                        </ul>
+                    </div>
+                    <a href="#" class="btn">Study Notes</a>
+                </div>
+            </div>
+
+            <!-- Chapter 12 -->
+            <div class="chapter-card">
+                <div class="card-header">
+                    <div class="chapter-number">Chapter 12</div>
+                    <h3>Human Reproduction</h3>
+                </div>
+                <div class="card-body">
+                    <p>Male and female reproductive systems, gametogenesis, menstrual cycle.</p>
+                    <div class="key-points">
+                        <h4>Key Topics</h4>
+                        <ul>
+                            <li><i class="fas fa-check"></i> Reproductive System</li>
+                            <li><i class="fas fa-check"></i> Gametogenesis</li>
+                            <li><i class="fas fa-check"></i> Menstrual Cycle</li>
+                            <li><i class="fas fa-check"></i> Embryonic Development</li>
+                        </ul>
+                    </div>
+                    <a href="#" class="btn">Study Notes</a>
+                </div>
+            </div>
+
+            <!-- Chapter 13 -->
+            <div class="chapter-card">
+                <div class="card-header">
+                    <div class="chapter-number">Chapter 13</div>
+                    <h3>Reproductive Health</h3>
+                </div>
+                <div class="card-body">
+                    <p>Problems and strategies, population explosion, medical termination of pregnancy.</p>
+                    <div class="key-points">
+                        <h4>Key Topics</h4>
+                        <ul>
+                            <li><i class="fas fa-check"></i> Reproductive Health Issues</li>
+                            <li><i class="fas fa-check"></i> Population Control</li>
+                            <li><i class="fas fa-check"></i> STD Prevention</li>
+                            <li><i class="fas fa-check"></i> Infertility Treatments</li>
+                        </ul>
+                    </div>
+                    <a href="#" class="btn">Study Notes</a>
+                </div>
+            </div>
+
+            <!-- Chapter 14 -->
+            <div class="chapter-card">
+                <div class="card-header">
+                    <div class="chapter-number">Chapter 14</div>
+                    <h3>Principles of Inheritance</h3>
+                </div>
+                <div class="card-body">
+                    <p>Mendel's laws, inheritance patterns, sex determination, genetic disorders.</p>
+                    <div class="key-points">
+                        <h4>Key Topics</h4>
+                        <ul>
+                            <li><i class="fas fa-check"></i> Mendel's Laws</li>
+                            <li><i class="fas fa-check"></i> Inheritance Patterns</li>
+                            <li><i class="fas fa-check"></i> Sex Determination</li>
+                            <li><i class="fas fa-check"></i> Genetic Disorders</li>
+                        </ul>
+                    </div>
+                    <a href="#" class="btn">Study Notes</a>
+                </div>
+            </div>
+
+            <!-- Chapter 15 -->
+            <div class="chapter-card">
+                <div class="card-header">
+                    <div class="chapter-number">Chapter 15</div>
+                    <h3>Molecular Basis of Inheritance</h3>
+                </div>
+                <div class="card-body">
+                    <p>DNA, RNA, genetic code, replication, transcription, translation.</p>
+                    <div class="key-points">
+                        <h4>Key Topics</h4>
+                        <ul>
+                            <li><i class="fas fa-check"></i> DNA Structure</li>
+                            <li><i class="fas fa-check"></i> RNA Types</li>
+                            <li><i class="fas fa-check"></i> Genetic Code</li>
+                            <li><i class="fas fa-check"></i> Protein Synthesis</li>
+                        </ul>
+                    </div>
+                    <a href="#" class="btn">Study Notes</a>
+                </div>
+            </div>
+
+            <!-- Chapter 16 -->
+            <div class="chapter-card">
+                <div class="card-header">
+                    <div class="chapter-number">Chapter 16</div>
+                    <h3>Evolution</h3>
+                </div>
+                <div class="card-body">
+                    <p>Origin of life, evolution theories, evidence, human evolution.</p>
+                    <div class="key-points">
+                        <h4>Key Topics</h4>
+                        <ul>
+                            <li><i class="fas fa-check"></i> Origin of Life</li>
+                            <li><i class="fas fa-check"></i> Evolution Theories</li>
+                            <li><i class="fas fa-check"></i> Evidence of Evolution</li>
+                            <li><i class="fas fa-check"></i> Human Evolution</li>
+                        </ul>
+                    </div>
+                    <a href="#" class="btn">Study Notes</a>
+                </div>
+            </div>
+
+            <!-- Chapter 17 -->
+            <div class="chapter-card">
+                <div class="card-header">
+                    <div class="chapter-number">Chapter 17</div>
+                    <h3>Health & Diseases</h3>
+                </div>
+                <div class="card-body">
+                    <p>Pathogens, common diseases, immunity, AIDS, cancer.</p>
+                    <div class="key-points">
+                        <h4>Key Topics</h4>
+                        <ul>
+                            <li><i class="fas fa-check"></i> Common Diseases</li>
+                            <li><i class="fas fa-check"></i> Immunity</li>
+                            <li><i class="fas fa-check"></i> AIDS</li>
+                            <li><i class="fas fa-check"></i> Cancer</li>
+                        </ul>
+                    </div>
+                    <a href="#" class="btn">Study Notes</a>
+                </div>
+            </div>
+
+            <!-- Chapter 18 -->
+            <div class="chapter-card">
+                <div class="card-header">
+                    <div class="chapter-number">Chapter 18</div>
+                    <h3>Strategies for Enhancement</h3>
+                </div>
+                <div class="card-body">
+                    <p>Animal husbandry, plant breeding, tissue culture, single cell protein.</p>
+                    <div class="key-points">
+                        <h4>Key Topics</h4>
+                        <ul>
+                            <li><i class="fas fa-check"></i> Animal Husbandry</li>
+                            <li><i class="fas fa-check"></i> Plant Breeding</li>
+                            <li><i class="fas fa-check"></i> Tissue Culture</li>
+                            <li><i class="fas fa-check"></i> Single Cell Protein</li>
+                        </ul>
+                    </div>
+                    <a href="#" class="btn">Study Notes</a>
+                </div>
+            </div>
+
+            <!-- Chapter 19 -->
+            <div class="chapter-card">
+                <div class="card-header">
+                    <div class="chapter-number">Chapter 19</div>
+                    <h3>Microbes in Human Welfare</h3>
+                </div>
+                <div class="card-body">
+                    <p>Microbes in household, industrial, and environmental applications.</p>
+                    <div class="key-points">
+                        <h4>Key Topics</h4>
+                        <ul>
+                            <li><i class="fas fa-check"></i> Household Uses</li>
+                            <li><i class="fas fa-check"></i> Industrial Uses</li>
+                            <li><i class="fas fa-check"></i> Sewage Treatment</li>
+                            <li><i class="fas fa-check"></i> Energy Production</li>
+                        </ul>
+                    </div>
+                    <a href="#" class="btn">Study Notes</a>
+                </div>
+            </div>
+
+            <!-- Chapter 20 -->
+            <div class="chapter-card">
+                <div class="card-header">
+                    <div class="chapter-number">Chapter 20</div>
+                    <h3>Biotechnology Principles</h3>
+                </div>
+                <div class="card-body">
+                    <p>Genetic engineering, tools, processes, and applications.</p>
+                    <div class="key-points">
+                        <h4>Key Topics</h4>
+                        <ul>
+                            <li><i class="fas fa-check"></i> Genetic Engineering</li>
+                            <li><i class="fas fa-check"></i> Tools of Biotechnology</li>
+                            <li><i class="fas fa-check"></i> Processes</li>
+                            <li><i class="fas fa-check"></i> Applications</li>
+                        </ul>
+                    </div>
+                    <a href="#" class="btn">Study Notes</a>
+                </div>
+            </div>
+
+            <!-- Chapter 21 -->
+            <div class="chapter-card">
+                <div class="card-header">
+                    <div class="chapter-number">Chapter 21</div>
+                    <h3>Biotechnology Applications</h3>
+                </div>
+                <div class="card-body">
+                    <p>Applications in agriculture, medicine, and transgenic animals.</p>
+                    <div class="key-points">
+                        <h4>Key Topics</h4>
+                        <ul>
+                            <li><i class="fas fa-check"></i> Agricultural Applications</li>
+                            <li><i class="fas fa-check"></i> Medical Applications</li>
+                            <li><i class="fas fa-check"></i> Transgenic Animals</li>
+                            <li><i class="fas fa-check"></i> Ethical Issues</li>
+                        </ul>
+                    </div>
+                    <a href="#" class="btn">Study Notes</a>
+                </div>
+            </div>
+
+            <!-- Chapter 22 -->
+            <div class="chapter-card">
+                <div class="card-header">
+                    <div class="chapter-number">Chapter 22</div>
+                    <h3>Organisms & Population</h3>
+                </div>
+                <div class="card-body">
+                    <p>Organism and its environment, populations, and their attributes.</p>
+                    <div class="key-points">
+                        <h4>Key Topics</h4>
+                        <ul>
+                            <li><i class="fas fa-check"></i> Organism & Environment</li>
+                            <li><i class="fas fa-check"></i> Populations</li>
+                            <li><i class="fas fa-check"></i> Population Attributes</li>
+                            <li><i class="fas fa-check"></i> Population Growth</li>
+                        </ul>
+                    </div>
+                    <a href="#" class="btn">Study Notes</a>
+                </div>
+            </div>
+
+            <!-- Chapter 23 -->
+            <div class="chapter-card">
+                <div class="card-header">
+                    <div class="chapter-number">Chapter 23</div>
+                    <h3>Ecosystem</h3>
+                </div>
+                <div class="card-body">
+                    <p>Structure, function, productivity, decomposition, energy flow.</p>
+                    <div class="key-points">
+                        <h4>Key Topics</h4>
+                        <ul>
+                            <li><i class="fas fa-check"></i> Ecosystem Structure</li>
+                            <li><i class="fas fa-check"></i> Productivity</li>
+                            <li><i class="fas fa-check"></i> Decomposition</li>
+                            <li><i class="fas fa-check"></i> Energy Flow</li>
+                        </ul>
+                    </div>
+                    <a href="#" class="btn">Study Notes</a>
+                </div>
+            </div>
+
+            <!-- Chapter 24 -->
+            <div class="chapter-card">
+                <div class="card-header">
+                    <div class="chapter-number">Chapter 24</div>
+                    <h3>Biodiversity & Conservation</h3>
+                </div>
+                <div class="card-body">
+                    <p>Biodiversity levels, importance, loss, and conservation.</p>
+                    <div class="key-points">
+                        <h4>Key Topics</h4>
+                        <ul>
+                            <li><i class="fas fa-check"></i> Levels of Biodiversity</li>
+                            <li><i class="fas fa-check"></i> Importance of Biodiversity</li>
+                            <li><i class="fas fa-check"></i> Biodiversity Loss</li>
+                            <li><i class="fas fa-check"></i> Conservation Methods</li>
+                        </ul>
+                    </div>
+                    <a href="#" class="btn">Study Notes</a>
+                </div>
+            </div>
+
+            <!-- Chapter 25 -->
+            <div class="chapter-card">
+                <div class="card-header">
+                    <div class="chapter-number">Chapter 25</div>
+                    <h3>Environmental Issues</h3>
+                </div>
+                <div class="card-body">
+                    <p>Pollution, greenhouse effect, ozone depletion, deforestation.</p>
+                    <div class="key-points">
+                        <h4>Key Topics</h4>
+                        <ul>
+                            <li><i class="fas fa-check"></i> Air Pollution</li>
+                            <li><i class="fas fa-check"></i> Water Pollution</li>
+                            <li><i class="fas fa-check"></i> Greenhouse Effect</li>
+                            <li><i class="fas fa-check"></i> Ozone Depletion</li>
+                        </ul>
+                    </div>
+                    <a href="#" class="btn">Study Notes</a>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <p>© 2023 NEET Biology Summary | Based on NCERT Syllabus</p>
+            <p>For educational purposes only</p>
+        </footer>
+    </div>
+
+    <script>
+        // Simple filtering functionality
+        document.querySelector('.search-box input').addEventListener('keyup', function() {
+            const searchText = this.value.toLowerCase();
+            const cards = document.querySelectorAll('.chapter-card');
+            
+            cards.forEach(card => {
+                const title = card.querySelector('h3').textContent.toLowerCase();
+                const content = card.querySelector('p').textContent.toLowerCase();
+                
+                if (title.includes(searchText) || content.includes(searchText)) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        });
+    </script>
+</body>
+</html>

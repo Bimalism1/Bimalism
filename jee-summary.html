@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JEE Physics Chapters 1–14 Summary</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 30px;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        h1 {
+            font-size: 2.8rem;
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            color: #7f8c8d;
+            margin-bottom: 20px;
+        }
+        
+        .search-box {
+            max-width: 500px;
+            margin: 0 auto;
+            position: relative;
+        }
+        
+        .search-box input {
+            width: 100%;
+            padding: 15px 20px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .search-box i {
+            position: absolute;
+            right: 20px;
+            top: 15px;
+            color: #7f8c8d;
+        }
+        
+        .chapters-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+        
+        .chapter-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .chapter-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 25px rgba(0, 0, 0, 0.15);
+        }
+        
+        .chapter-header {
+            padding: 20px;
+            background: #2c3e50;
+            color: white;
+        }
+        
+        .chapter-number {
+            font-size: 0.9rem;
+            opacity: 0.8;
+            margin-bottom: 5px;
+        }
+        
+        .chapter-title {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+        }
+        
+        .chapter-content {
+            padding: 25px;
+        }
+        
+        .key-points {
+            list-style-type: none;
+        }
+        
+        .key-points li {
+            margin-bottom: 12px;
+            padding-left: 25px;
+            position: relative;
+            font-size: 0.95rem;
+        }
+        
+        .key-points li:before {
+            content: "•";
+            position: absolute;
+            left: 10px;
+            color: #3498db;
+            font-weight: bold;
+        }
+        
+        .formula {
+            background: #f8f9fa;
+            padding: 10px 15px;
+            border-radius: 5px;
+            font-family: 'Courier New', monospace;
+            margin-top: 5px;
+            font-size: 0.9rem;
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            padding: 20px;
+            color: white;
+            font-size: 0.9rem;
+        }
+        
+        @media (max-width: 768px) {
+            .chapters-container {
+                grid-template-columns: 1fr;
+            }
+            
+            h1 {
+                font-size: 2.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>JEE Physics Chapters 1–14 Summary</h1>
+            <p class="subtitle">Key concepts and formulas for JEE exam preparation</p>
+            <div class="search-box">
+                <input type="text" placeholder="Search chapters...">
+                <i class="fas fa-search"></i>
+            </div>
+        </header>
+        
+        <div class="chapters-container">
+            <!-- Chapter 1 -->
+            <div class="chapter-card">
+                <div class="chapter-header">
+                    <div class="chapter-number">Chapter 1</div>
+                    <h2 class="chapter-title">Physical World</h2>
+                </div>
+                <div class="chapter-content">
+                    <ul class="key-points">
+                        <li>Scope: Study of natural phenomena</li>
+                        <li>Fundamental forces: Gravitational, electromagnetic, strong nuclear, weak nuclear</li>
+                        <li>Physics and technology: Drives advancements</li>
+                        <li>Conservation laws: Energy, momentum, angular momentum</li>
+                        <li>Modern physics: Relativity and quantum mechanics</li>
+                        <li>Key discoveries: Electron (Thomson), radioactivity (Becquerel)</li>
+                        <li>Branches: Mechanics, optics, thermodynamics, etc.</li>
+                        <li>Scientific method: Observation, hypothesis, experiment</li>
+                        <li>Key scientists: Newton, Einstein, Planck</li>
+                        <li>Applications: Technology and societal impact</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <!-- Chapter 2 -->
+            <div class="chapter-card">
+                <div class="chapter-header">
+                    <div class="chapter-number">Chapter 2</div>
+                    <h2 class="chapter-title">Units and Measurement</h2>
+                </div>
+                <div class="chapter-content">
+                    <ul class="key-points">
+                        <li>SI base units: kg, m, s, A, K, mol, cd</li>
+                        <li>Derived units: Newton, Pascal, Joule</li>
+                        <li>Dimensional analysis: [M^a L^b T^c]</li>
+                        <li>Error propagation: Δz/z = Δx/x + Δy/y</li>
+                        <li>Significant figures: Rules for precision</li>
+                        <li>Least count: Vernier (0.01 cm), screw gauge (0.001 cm)</li>
+                        <li>Parallax method: For astronomical distances</li>
+                        <li>Accuracy vs. precision: Systematic and random errors</li>
+                        <li>Planck’s constant: h = 6.626×10⁻³⁴ Js</li>
+                        <li>Light year: 9.46×10¹⁵ m</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <!-- Chapter 3 -->
+            <div class="chapter-card">
+                <div class="chapter-header">
+                    <div class="chapter-number">Chapter 3</div>
+                    <h2 class="chapter-title">Motion in a Straight Line</h2>
+                </div>
+                <div class="chapter-content">
+                    <ul class="key-points">
+                        <li>Displacement: Vector, Δx = x₂ - x₁</li>
+                        <li>Velocity: v = dx/dt, scalar speed</li>
+                        <li>Acceleration: a = dv/dt</li>
+                        <li>Equations of motion: v = u + at</li>
+                        <li>Distance: s = ut + ½at²</li>
+                        <li>Velocity squared: v² = u² + 2as</li>
+                        <li>Graphs: Slope of s-t (velocity), v-t (acceleration)</li>
+                        <li>Area under v-t: Displacement</li>
+                        <li>Retardation: Negative acceleration</li>
+                        <li>Gravity: g ≈ 9.8 m/s²</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <!-- Chapter 4 -->
+            <div class="chapter-card">
+                <div class="chapter-header">
+                    <div class="chapter-number">Chapter 4</div>
+                    <h2 class="chapter-title">Motion in a Plane</h2>
+                </div>
+                <div class="chapter-content">
+                    <ul class="key-points">
+                        <li>Vector addition: R = √(A² + B² + 2ABcosθ)</li>
+                        <li>Projectile motion: Parabolic path</li>
+                        <li>Range: R = (u² sin2θ)/g</li>
+                        <li>Time of flight: T = (2u sinθ)/g</li>
+                        <li>Maximum height: H = (u² sin²θ)/(2g)</li>
+                        <li>Circular motion: v = rω</li>
+                        <li>Centripetal acceleration: a = v²/r</li>
+                        <li>Angular velocity: ω = v/r</li>
+                        <li>Period: T = 2πr/v</li>
+                        <li>Centripetal force: F = mv²/r</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <!-- Chapter 5 -->
+            <div class="chapter-card">
+                <div class="chapter-header">
+                    <div class="chapter-number">Chapter 5</div>
+                    <h2 class="chapter-title">Laws of Motion</h2>
+                </div>
+                <div class="chapter-content">
+                    <ul class="key-points">
+                        <li>Newton’s 1st law: Inertia</li>
+                        <li>Newton’s 2nd law: F = ma</li>
+                        <li>Newton’s 3rd law: Action = -Reaction</li>
+                        <li>Momentum: p = mv</li>
+                        <li>Impulse: J = FΔt = Δp</li>
+                        <li>Friction: f = μN</li>
+                        <li>Conservation of momentum: No external force</li>
+                        <li>Centripetal force: Tension, gravity, friction</li>
+                        <li>Free body diagrams: Force analysis</li>
+                        <li>Inertial frame: Newton’s laws valid</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <!-- Chapter 6 -->
+            <div class="chapter-card">
+                <div class="chapter-header">
+                    <div class="chapter-number">Chapter 6</div>
+                    <h2 class="chapter-title">Work, Energy and Power</h2>
+                </div>
+                <div class="chapter-content">
+                    <ul class="key-points">
+                        <li>Work: W = F·d cosθ</li>
+                        <li>Kinetic energy: KE = ½mv²</li>
+                        <li>Potential energy: PE = mgh</li>
+                        <li>Work-energy theorem: W = ΔKE</li>
+                        <li>Power: P = W/t = F·v</li>
+                        <li>Conservation of energy: Total energy constant</li>
+                        <li>Spring energy: PE = ½kx²</li>
+                        <li>Efficiency: (Output/Input) × 100</li>
+                        <li>Conservative force: Path-independent work</li>
+                        <li>Collisions: Elastic and inelastic</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <!-- Chapter 7 -->
+            <div class="chapter-card">
+                <div class="chapter-header">
+                    <div class="chapter-number">Chapter 7</div>
+                    <h2 class="chapter-title">System of Particles and Rotational Motion</h2>
+                </div>
+                <div class="chapter-content">
+                    <ul class="key-points">
+                        <li>Center of mass: Mass-weighted position</li>
+                        <li>Torque: τ = r × F</li>
+                        <li>Moment of inertia: I = Σmr²</li>
+                        <li>Angular momentum: L = Iω</li>
+                        <li>Rotational KE: KE = ½Iω²</li>
+                        <li>Angular velocity: ω = dθ/dt</li>
+                        <li>Parallel axis theorem: I = I_cm + md²</li>
+                        <li>Perpendicular axis theorem: 2D bodies</li>
+                        <li>Rolling motion: v = rω</li>
+                        <li>Conservation of angular momentum: No external torque</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <!-- Chapter 8 -->
+            <div class="chapter-card">
+                <div class="chapter-header">
+                    <div class="chapter-number">Chapter 8</div>
+                    <h2 class="chapter-title">Gravitation</h2>
+                </div>
+                <div class="chapter-content">
+                    <ul class="key-points">
+                        <li>Gravitational force: F = GMm/r²</li>
+                        <li>Gravitational potential: V = -GM/r</li>
+                        <li>Escape velocity: v_e = √(2GM/r)</li>
+                        <li>Orbital velocity: v_o = √(GM/r)</li>
+                        <li>Kepler’s 1st law: Elliptical orbits</li>
+                        <li>Kepler’s 2nd law: Equal areas in equal times</li>
+                        <li>Kepler’s 3rd law: T² ∝ r³</li>
+                        <li>Gravitational field: g = GM/r²</li>
+                        <li>Potential energy: PE = -GMm/r</li>
+                        <li>Variation of g: Decreases with altitude, depth</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <!-- Chapter 9 -->
+            <div class="chapter-card">
+                <div class="chapter-header">
+                    <div class="chapter-number">Chapter 9</div>
+                    <h2 class="chapter-title">Mechanical Properties of Solids</h2>
+                </div>
+                <div class="chapter-content">
+                    <ul class="key-points">
+                        <li>Stress: Force/Area</li>
+                        <li>Strain: Dimensionless ratio</li>
+                        <li>Young’s modulus: Y = stress/strain</li>
+                        <li>Hooke’s law: Stress ∝ strain (elastic limit)</li>
+                        <li>Bulk modulus: Resistance to volume change</li>
+                        <li>Shear modulus: Resistance to shape change</li>
+                        <li>Poisson’s ratio: Dimensionless</li>
+                        <li>Elastic energy: ½ stress × strain</li>
+                        <li>Breaking stress: Ultimate strength</li>
+                        <li>Brittle materials: Break without plastic deformation</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <!-- Chapter 10 -->
+            <div class="chapter-card">
+                <div class="chapter-header">
+                    <div class="chapter-number">Chapter 10</div>
+                    <h2 class="chapter-title">Mechanical Properties of Fluids</h2>
+                </div>
+                <div class="chapter-content">
+                    <ul class="key-points">
+                        <li>Pressure: P = F/A</li>
+                        <li>Pascal’s law: Pressure transmitted uniformly</li>
+                        <li>Archimedes’ principle: F_b = ρVg</li>
+                        <li>Bernoulli’s equation: P + ρgh + ½ρv² = constant</li>
+                        <li>Viscosity: F = ηA(dv/dx)</li>
+                        <li>Surface tension: T = F/l</li>
+                        <li>Continuity equation: A₁v₁ = A₂v₂</li>
+                        <li>Capillary rise: Due to surface tension</li>
+                        <li>Stokes’ law: F = 6πηrv</li>
+                        <li>Reynolds number: Laminar vs. turbulent flow</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <!-- Chapter 11 -->
+            <div class="chapter-card">
+                <div class="chapter-header">
+                    <div class="chapter-number">Chapter 11</div>
+                    <h2 class="chapter-title">Thermal Properties of Matter</h2>
+                </div>
+                <div class="chapter-content">
+                    <ul class="key-points">
+                        <li>Temperature: SI unit Kelvin</li>
+                        <li>Specific heat: Q = mcΔT</li>
+                        <li>Latent heat: For phase changes</li>
+                        <li>Thermal conductivity: W/m K</li>
+                        <li>Newton’s law of cooling: Rate ∝ ΔT</li>
+                        <li>Stefan-Boltzmann law: P = σAT⁴</li>
+                        <li>Wien’s displacement law: λ_max ∝ 1/T</li>
+                        <li>Thermal expansion: Dimensionless coefficient</li>
+                        <li>Heat transfer: Conduction, convection, radiation</li>
+                        <li>Triple point of water: 0.01°C, 611.657 Pa</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <!-- Chapter 12 -->
+            <div class="chapter-card">
+                <div class="chapter-header">
+                    <div class="chapter-number">Chapter 12</div>
+                    <h2 class="chapter-title">Thermodynamics</h2>
+                </div>
+                <div class="chapter-content">
+                    <ul class="key-points">
+                        <li>First law: ΔU = Q - W</li>
+                        <li>Second law: Entropy increases</li>
+                        <li>Carnot efficiency: η = 1 - T₂/T₁</li>
+                        <li>Internal energy: State function</li>
+                        <li>Work done: W = PΔV</li>
+                        <li>Adiabatic process: Q = 0</li>
+                        <li>Isothermal process: PV = constant</li>
+                        <li>Specific heat relation: C_p - C_v = R</li>
+                        <li>Entropy: Measure of disorder</li>
+                        <li>Refrigerator: Reversed Carnot cycle</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <!-- Chapter 13 -->
+            <div class="chapter-card">
+                <div class="chapter-header">
+                    <div class="chapter-number">Chapter 13</div>
+                    <h2 class="chapter-title">Kinetic Theory</h2>
+                </div>
+                <div class="chapter-content">
+                    <ul class="key-points">
+                        <li>Ideal gas law: PV = nRT</li>
+                        <li>RMS speed: v_rms = √(3RT/M)</li>
+                        <li>Average KE: KE = 3/2 kT</li>
+                        <li>Mean free path: λ = 1/(√2πd²N)</li>
+                        <li>Degrees of freedom: Monatomic (3), diatomic (5)</li>
+                        <li>Equipartition of energy: ½kT per degree</li>
+                        <li>Pressure: P = (1/3)(nmv²)/V</li>
+                        <li>Maxwell-Boltzmann distribution: Speed</li>
+                        <li>Boltzmann constant: k = R/N_A</li>
+                        <li>Boyle’s law: PV = constant</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <!-- Chapter 14 -->
+            <div class="chapter-card">
+                <div class="chapter-header">
+                    <div class="chapter-number">Chapter 14</div>
+                    <h2 class="chapter-title">Oscillations and Waves</h2>
+                </div>
+                <div class="chapter-content">
+                    <ul class="key-points">
+                        <li>SHM: a = -ω²x</li>
+                        <li>Pendulum period: T = 2π√(L/g)</li>
+                        <li>Spring period: T = 2π√(m/k)</li>
+                        <li>Wave speed: v = fλ</li>
+                        <li>String wave speed: v = √(T/μ)</li>
+                        <li>Doppler effect: f’ = f(v±v_o)/(v±v_s)</li>
+                        <li>Beats: f_beat = |f₁ - f₂|</li>
+                        <li>Standing waves: λ_n = 2L/n</li>
+                        <li>Energy in SHM: E = ½kA²</li>
+                        <li>Interference: Constructive (0, 2π), destructive (π)</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        
+        <footer>
+            <p>JEE Physics Chapters 1–14 Summary | Exam Focused Key Points</p>
+            <p>Designed for effective revision and quick reference</p>
+        </footer>
+    </div>
+
+    <script>
+        // Simple search functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const searchInput = document.querySelector('.search-box input');
+            const chapterCards = document.querySelectorAll('.chapter-card');
+            
+            searchInput.addEventListener('input', function() {
+                const searchTerm = this.value.toLowerCase();
+                
+                chapterCards.forEach(card => {
+                    const title = card.querySelector('.chapter-title').textContent.toLowerCase();
+                    const content = card.querySelector('.chapter-content').textContent.toLowerCase();
+                    
+                    if (title.includes(searchTerm) || content.includes(searchTerm)) {
+                        card.style.display = 'block';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>

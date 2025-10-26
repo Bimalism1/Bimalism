@@ -1,0 +1,757 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Complete Physics and Measurement Summary</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Times New Roman', serif;
+        }
+        
+        body {
+            background-color: #f8f9fa;
+            color: #333;
+            line-height: 1.7;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background-color: white;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        
+        header {
+            background: linear-gradient(to right, #1a237e, #283593);
+            color: white;
+            padding: 30px 40px;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        
+        h1 {
+            font-size: 2.4rem;
+            margin-bottom: 10px;
+            font-weight: 600;
+            text-align: center;
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            text-align: center;
+        }
+        
+        .nav-tabs {
+            display: flex;
+            background-color: #283593;
+            overflow-x: auto;
+        }
+        
+        .nav-tab {
+            padding: 16px 24px;
+            color: white;
+            cursor: pointer;
+            border-bottom: 3px solid transparent;
+            transition: all 0.3s;
+            white-space: nowrap;
+            font-weight: 500;
+        }
+        
+        .nav-tab:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+        
+        .nav-tab.active {
+            border-bottom: 3px solid #ffd54f;
+            background-color: rgba(255, 255, 255, 0.15);
+        }
+        
+        .content {
+            padding: 40px;
+        }
+        
+        .tab-content {
+            display: none;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        .section {
+            margin-bottom: 40px;
+            padding-bottom: 30px;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        
+        .section:last-child {
+            border-bottom: none;
+        }
+        
+        h2 {
+            color: #1a237e;
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #1a237e;
+        }
+        
+        h3 {
+            color: #283593;
+            font-size: 1.4rem;
+            margin: 25px 0 15px;
+        }
+        
+        h4 {
+            color: #3949ab;
+            font-size: 1.2rem;
+            margin: 20px 0 12px;
+        }
+        
+        p {
+            margin-bottom: 15px;
+            text-align: justify;
+        }
+        
+        .definition {
+            background-color: #f5f5f5;
+            border-left: 4px solid #1a237e;
+            padding: 15px 20px;
+            margin: 20px 0;
+            font-style: italic;
+        }
+        
+        .formula {
+            font-family: 'Cambria Math', serif;
+            background-color: #f0f4ff;
+            padding: 15px 20px;
+            margin: 20px 0;
+            border-radius: 5px;
+            border-left: 4px solid #283593;
+            font-size: 1.1rem;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.05);
+        }
+        
+        th {
+            background-color: #1a237e;
+            color: white;
+            text-align: left;
+            padding: 12px 15px;
+            font-weight: 600;
+        }
+        
+        td {
+            padding: 12px 15px;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        
+        tr:nth-child(even) {
+            background-color: #f8f9fa;
+        }
+        
+        .law-box {
+            background-color: #e8f5e9;
+            border-left: 4px solid #4caf50;
+            padding: 20px;
+            margin: 25px 0;
+            border-radius: 0 5px 5px 0;
+        }
+        
+        .law-title {
+            font-weight: bold;
+            color: #2e7d32;
+            margin-bottom: 10px;
+            font-size: 1.2rem;
+        }
+        
+        .concept-box {
+            background-color: white;
+            border: 1px solid #e0e0e0;
+            border-radius: 5px;
+            padding: 20px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+            margin: 20px 0;
+        }
+        
+        .concept-title {
+            font-weight: bold;
+            color: #1a237e;
+            margin-bottom: 15px;
+            font-size: 1.2rem;
+            text-align: center;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        
+        .variable {
+            font-family: 'Cambria Math', serif;
+            font-weight: bold;
+            color: #d32f2f;
+        }
+        
+        .important-points {
+            background-color: #fff8e1;
+            border-left: 4px solid #ffa000;
+            padding: 20px;
+            margin: 25px 0;
+            border-radius: 0 5px 5px 0;
+        }
+        
+        .important-points h4 {
+            color: #ff6f00;
+            margin-top: 0;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 25px;
+            background-color: #1a237e;
+            color: white;
+            margin-top: 40px;
+        }
+        
+        @media (max-width: 768px) {
+            .content {
+                padding: 20px;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .nav-tabs {
+                flex-wrap: wrap;
+            }
+            
+            .nav-tab {
+                flex: 1;
+                min-width: 120px;
+                text-align: center;
+            }
+        }
+        
+        .two-column {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+        
+        @media (max-width: 992px) {
+            .two-column {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .example {
+            background-color: #e3f2fd;
+            border-left: 4px solid #2196f3;
+            padding: 15px 20px;
+            margin: 20px 0;
+            border-radius: 0 5px 5px 0;
+        }
+        
+        ul, ol {
+            margin-left: 20px;
+            margin-bottom: 15px;
+        }
+        
+        li {
+            margin-bottom: 8px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Complete Physics and Measurement Summary</h1>
+            <p class="subtitle">Units, Dimensions, Dimensional Analysis, and Applications</p>
+        </header>
+        
+        <div class="nav-tabs">
+            <div class="nav-tab active" data-tab="units">Units and Systems</div>
+            <div class="nav-tab" data-tab="dimensions">Dimensions</div>
+            <div class="nav-tab" data-tab="analysis">Dimensional Analysis</div>
+            <div class="nav-tab" data-tab="applications">Applications</div>
+        </div>
+        
+        <div class="content">
+            <!-- Units and Systems Tab -->
+            <div class="tab-content active" id="units">
+                <section class="section">
+                    <h2>1. Units and Systems of Measurement</h2>
+                    
+                    <div class="concept-box">
+                        <div class="concept-title">1.1 Unit Definition</div>
+                        <p>To measure a physical quantity we require a standard of measurement. This standard is called the unit of that physical quantity.</p>
+                        <div class="formula">
+                            Measure of any physical quantity = \( n \times u \)
+                        </div>
+                        <p>Where:</p>
+                        <ul>
+                            <li>\( n \) = numerical value of the measure of the quantity</li>
+                            <li>\( u \) = unit of the quantity</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="concept-box">
+                        <div class="concept-title">1.2 System of Units</div>
+                        <p>The International System of Units (SI) was introduced by the General Conference on Weight and Measures in 1971 and was accepted internationally. It has seven basic units with two complementary units.</p>
+                    </div>
+                    
+                    <h3>1.3 Base Units (Fundamental Units)</h3>
+                    <p>There are certain physical quantities which are very fundamental in nature. For a well-developed system of measurements, seven base units are required.</p>
+                    
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Base Quantity</th>
+                                <th>SI Unit</th>
+                                <th>Symbol</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Length</td>
+                                <td>metre</td>
+                                <td>m</td>
+                            </tr>
+                            <tr>
+                                <td>Mass</td>
+                                <td>kilogram</td>
+                                <td>kg</td>
+                            </tr>
+                            <tr>
+                                <td>Time</td>
+                                <td>second</td>
+                                <td>s</td>
+                            </tr>
+                            <tr>
+                                <td>Electric current</td>
+                                <td>ampere</td>
+                                <td>A</td>
+                            </tr>
+                            <tr>
+                                <td>Temperature</td>
+                                <td>kelvin</td>
+                                <td>K</td>
+                            </tr>
+                            <tr>
+                                <td>Luminous intensity</td>
+                                <td>candela</td>
+                                <td>cd</td>
+                            </tr>
+                            <tr>
+                                <td>Amount of substance</td>
+                                <td>mole</td>
+                                <td>mol</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    
+                    <h3>1.4 Derived Units</h3>
+                    <div class="definition">
+                        <p>Derived units can be expressed as fundamental quantities. Units of derived quantities are expressed in terms of fundamental units and are called derived units.</p>
+                    </div>
+                    <p>Examples include units of velocity, force, impulse, etc.</p>
+                </section>
+            </div>
+            
+            <!-- Dimensions Tab -->
+            <div class="tab-content" id="dimensions">
+                <section class="section">
+                    <h2>2. Dimensions</h2>
+                    
+                    <div class="definition">
+                        <p>All physical quantities represented by derived units can be expressed in terms of some combination of seven fundamental quantities. These seven fundamental quantities are called the seven dimensions of the physical world.</p>
+                    </div>
+                    
+                    <p>Dimensions are represented by square brackets [ ]. The fundamental dimensions are:</p>
+                    <ul>
+                        <li>Mass [M]</li>
+                        <li>Length [L]</li>
+                        <li>Time [T]</li>
+                        <li>Electric current [A]</li>
+                        <li>Temperature [K]</li>
+                        <li>Luminous intensity [cd]</li>
+                        <li>Amount of substance [mol]</li>
+                    </ul>
+                    
+                    <h3>2.1 Dimensions of Commonly Used Physical Quantities</h3>
+                    
+                    <h4>Mechanical Quantities</h4>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>S. No.</th>
+                                <th>Physical Quantity</th>
+                                <th>SI Units</th>
+                                <th>Dimensional Formula</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>1</td>
+                                <td>Velocity = displacement/time</td>
+                                <td>m/s</td>
+                                <td>[M⁰LT⁻¹]</td>
+                            </tr>
+                            <tr>
+                                <td>2</td>
+                                <td>Acceleration = velocity/time</td>
+                                <td>m/s²</td>
+                                <td>[M⁰LT⁻²]</td>
+                            </tr>
+                            <tr>
+                                <td>3</td>
+                                <td>Force = mass × acceleration</td>
+                                <td>kg-m/s² = Newton (N)</td>
+                                <td>[MLT⁻²]</td>
+                            </tr>
+                            <tr>
+                                <td>4</td>
+                                <td>Work = force × displacement</td>
+                                <td>kg-m²/s² = N-m = Joule (J)</td>
+                                <td>[ML²T⁻²]</td>
+                            </tr>
+                            <tr>
+                                <td>5</td>
+                                <td>Power = work/time</td>
+                                <td>J/s or watt</td>
+                                <td>[ML²T⁻³]</td>
+                            </tr>
+                            <tr>
+                                <td>6</td>
+                                <td>Momentum = mass × velocity</td>
+                                <td>kg-m/s</td>
+                                <td>[MLT⁻¹]</td>
+                            </tr>
+                            <tr>
+                                <td>7</td>
+                                <td>Impulse = force × time</td>
+                                <td>kg-m/s or N-s</td>
+                                <td>[MLT⁻¹]</td>
+                            </tr>
+                            <tr>
+                                <td>8</td>
+                                <td>Angle = arc/radius</td>
+                                <td>radian (rad)</td>
+                                <td>[M⁰L⁰T⁰]</td>
+                            </tr>
+                            <tr>
+                                <td>9</td>
+                                <td>Strain = ΔL/L or ΔV/V</td>
+                                <td>No units</td>
+                                <td>[M⁰L⁰T⁰]</td>
+                            </tr>
+                            <tr>
+                                <td>10</td>
+                                <td>Stress = force/area</td>
+                                <td>N/m²</td>
+                                <td>[ML⁻¹T⁻²]</td>
+                            </tr>
+                            <tr>
+                                <td>11</td>
+                                <td>Pressure = force/area</td>
+                                <td>N/m²</td>
+                                <td>[ML⁻¹T⁻²]</td>
+                            </tr>
+                            <tr>
+                                <td>12</td>
+                                <td>Modulus of elasticity = stress/strain</td>
+                                <td>N/m²</td>
+                                <td>[ML⁻¹T⁻²]</td>
+                            </tr>
+                            <tr>
+                                <td>13</td>
+                                <td>Frequency = 1/time period</td>
+                                <td>per sec or hertz (Hz)</td>
+                                <td>[M⁰L⁰T⁻¹]</td>
+                            </tr>
+                            <tr>
+                                <td>14</td>
+                                <td>Angular velocity = angle/time</td>
+                                <td>rad/s</td>
+                                <td>[M⁰L⁰T⁻¹]</td>
+                            </tr>
+                            <tr>
+                                <td>15</td>
+                                <td>Moment of inertia = (mass) × (distance)²</td>
+                                <td>kg-m²</td>
+                                <td>[ML²T⁰]</td>
+                            </tr>
+                            <tr>
+                                <td>16</td>
+                                <td>Surface tension = force/length</td>
+                                <td>N/m</td>
+                                <td>[ML⁰T⁻²]</td>
+                            </tr>
+                            <tr>
+                                <td>17</td>
+                                <td>Gravitational constant = (Force × distance²)/(mass²)</td>
+                                <td>N-m²/kg²</td>
+                                <td>[M⁻¹L³T⁻²]</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    
+                    <h4>Thermodynamic Quantities</h4>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>S. No.</th>
+                                <th>Physical Quantity</th>
+                                <th>SI Units</th>
+                                <th>Dimensional Formula</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>1</td>
+                                <td>Thermodynamic temperature</td>
+                                <td>kelvin (K)</td>
+                                <td>[M⁰L⁰T⁰K]</td>
+                            </tr>
+                            <tr>
+                                <td>2</td>
+                                <td>Heat</td>
+                                <td>joule</td>
+                                <td>[ML²T⁻²]</td>
+                            </tr>
+                            <tr>
+                                <td>3</td>
+                                <td>Specific heat</td>
+                                <td>J·kg⁻¹·K⁻¹</td>
+                                <td>[M⁰L²T⁻²K⁻¹]</td>
+                            </tr>
+                            <tr>
+                                <td>4</td>
+                                <td>Latent heat</td>
+                                <td>J·kg⁻¹</td>
+                                <td>[M⁰L²T⁻²]</td>
+                            </tr>
+                            <tr>
+                                <td>5</td>
+                                <td>Universal gas constant</td>
+                                <td>J·mol⁻¹·K⁻¹</td>
+                                <td>[ML²T⁻²K⁻¹mol⁻¹]</td>
+                            </tr>
+                            <tr>
+                                <td>6</td>
+                                <td>Boltzmann's constant</td>
+                                <td>J·K⁻¹</td>
+                                <td>[ML²T⁻²K⁻¹]</td>
+                            </tr>
+                            <tr>
+                                <td>7</td>
+                                <td>Stefan's constant</td>
+                                <td>J·s⁻¹·m⁻²·K⁻⁴</td>
+                                <td>[MT⁻³K⁻⁴]</td>
+                            </tr>
+                            <tr>
+                                <td>8</td>
+                                <td>Planck's constant</td>
+                                <td>J·s</td>
+                                <td>[ML²T⁻¹]</td>
+                            </tr>
+                            <tr>
+                                <td>9</td>
+                                <td>Solar constant</td>
+                                <td>J·m⁻²·s⁻¹</td>
+                                <td>[ML⁰T⁻³]</td>
+                            </tr>
+                            <tr>
+                                <td>10</td>
+                                <td>Thermal conductivity</td>
+                                <td>J·s⁻¹·m⁻¹·K⁻¹</td>
+                                <td>[MLT⁻³K⁻¹]</td>
+                            </tr>
+                            <tr>
+                                <td>11</td>
+                                <td>Thermal resistance</td>
+                                <td>K·s·cal⁻¹</td>
+                                <td>[M⁻¹L⁻²T³K]</td>
+                            </tr>
+                            <tr>
+                                <td>12</td>
+                                <td>Enthalpy</td>
+                                <td>cal</td>
+                                <td>[ML²T⁻²]</td>
+                            </tr>
+                            <tr>
+                                <td>13</td>
+                                <td>Entropy</td>
+                                <td>cal·K⁻¹</td>
+                                <td>[ML²T⁻²K⁻¹]</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </section>
+            </div>
+            
+            <!-- Dimensional Analysis Tab -->
+            <div class="tab-content" id="analysis">
+                <section class="section">
+                    <h2>3. Dimensional Analysis</h2>
+                    
+                    <h3>3.1 Quantities Having Same Dimensions</h3>
+                    
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Dimension</th>
+                                <th>Physical Quantities</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>[M⁰L⁰T⁻¹]</td>
+                                <td>Frequency, angular frequency, angular velocity, velocity gradient, decay constant</td>
+                            </tr>
+                            <tr>
+                                <td>[ML²T⁻²]</td>
+                                <td>Work, internal energy, potential energy, kinetic energy, torque, moment of force</td>
+                            </tr>
+                            <tr>
+                                <td>[ML⁻¹T⁻²]</td>
+                                <td>Pressure, stress, Young's modulus, bulk modulus, modulus of rigidity, energy density</td>
+                            </tr>
+                            <tr>
+                                <td>[MLT⁻¹]</td>
+                                <td>Momentum, impulse</td>
+                            </tr>
+                            <tr>
+                                <td>[M⁰LT⁻²]</td>
+                                <td>Acceleration due to gravity, gravitational field intensity</td>
+                            </tr>
+                            <tr>
+                                <td>[MLT⁻²]</td>
+                                <td>Thrust, force, weight, energy gradient</td>
+                            </tr>
+                            <tr>
+                                <td>[ML²T⁻¹]</td>
+                                <td>Angular momentum, Planck's constant</td>
+                            </tr>
+                            <tr>
+                                <td>[ML⁰T⁻²]</td>
+                                <td>Surface tension, surface energy (energy per unit area)</td>
+                            </tr>
+                            <tr>
+                                <td>[M⁰L⁰T⁰]</td>
+                                <td>Strain, refractive index, relative density, angle, solid angle, distance gradient, relative permittivity (dielectric constant), relative permeability</td>
+                            </tr>
+                            <tr>
+                                <td>[M⁰L²T⁻²]</td>
+                                <td>Latent heat, gravitational potential</td>
+                            </tr>
+                            <tr>
+                                <td>[ML²T⁻²K⁻¹]</td>
+                                <td>Thermal capacity, gas constant, Boltzmann constant, entropy</td>
+                            </tr>
+                            <tr>
+                                <td>[M⁰L⁰T⁻¹]</td>
+                                <td>\(\sqrt{\frac{l}{g}}, \sqrt{\frac{m}{k}}, \sqrt{\frac{R}{g}}\)<br>where \(l\) = length, \(g\) = acceleration due to gravity, \(m\) = mass, \(k\) = spring constant, \(R\) = Radius of earth</td>
+                            </tr>
+                            <tr>
+                                <td>[M⁰T⁻¹]</td>
+                                <td>\(\frac{L}{R}, \sqrt{LC}, RC\)<br>where \(L\) = inductance, \(R\) = resistance, \(C\) = capacitance</td>
+                            </tr>
+                            <tr>
+                                <td>[ML²T⁻²]</td>
+                                <td>\(I^2Rt, \frac{V^2}{R}t, VIt, qV, LI^2, \frac{q^2}{C}, CV^2\)<br>where \(I\) = current, \(t\) = time, \(q\) = charge, \(L\) = inductance, \(C\) = capacitance, \(R\) = resistance</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </section>
+            </div>
+            
+            <!-- Applications Tab -->
+            <div class="tab-content" id="applications">
+                <section class="section">
+                    <h2>4. Applications of Dimensional Analysis</h2>
+                    
+                    <div class="important-points">
+                        <h4>Applications:</h4>
+                        <ol>
+                            <li><strong>Conversion of units from one system to another</strong></li>
+                            <li><strong>To check the dimensional correctness of a given physical relation</strong></li>
+                            <li><strong>To establish the relation among various physical quantities</strong></li>
+                            <li><strong>To find dimensions of physical constants or coefficients</strong></li>
+                        </ol>
+                    </div>
+                    
+                    <h3>4.1 Least Count</h3>
+                    
+                    <div class="definition">
+                        <p>The smallest measurement that can be taken with the help of a measuring instrument is called its least count.</p>
+                    </div>
+                    
+                    <div class="important-points">
+                        <h4>Important Points about Least Count:</h4>
+                        <ol>
+                            <li>Least count represents the permissible error in the measurement</li>
+                            <li>It gives the limit of resolution of the instrument</li>
+                        </ol>
+                    </div>
+                    
+                    <h3>4.2 Dimensional Homogeneity</h3>
+                    <p>Every equation relating physical quantities must be dimensionally homogeneous, meaning:</p>
+                    <ul>
+                        <li>All terms in the equation must have the same dimensions</li>
+                        <li>Only quantities with the same dimensions can be added or subtracted</li>
+                    </ul>
+                    
+                    <div class="example">
+                        <p><strong>Example:</strong> Check the dimensional correctness of the equation for the period of a simple pendulum:</p>
+                        <div class="formula">
+                            \[T = 2\pi\sqrt{\frac{l}{g}}\]
+                        </div>
+                        <p>Dimensions of LHS: [T]</p>
+                        <p>Dimensions of RHS: \(\sqrt{\frac{[L]}{[LT^{-2}]}} = \sqrt{[T^2]} = [T]\)</p>
+                        <p>Since both sides have the same dimensions, the equation is dimensionally correct.</p>
+                    </div>
+                    
+                    <h3>4.3 Limitations of Dimensional Analysis</h3>
+                    <ul>
+                        <li>It doesn't give information about dimensionless constants</li>
+                        <li>It cannot be used to derive relations involving more than three unknown quantities</li>
+                        <li>It cannot be used if the physical quantity depends on more than three physical quantities</li>
+                        <li>It doesn't distinguish between physical quantities having the same dimensions</li>
+                    </ul>
+                </section>
+            </div>
+        </div>
+        
+        <footer>
+            <p>Complete Physics and Measurement Summary | Based on JEE Main Physics Revision Notes</p>
+        </footer>
+    </div>
+
+    <script>
+        // Tab navigation
+        document.querySelectorAll('.nav-tab').forEach(tab => {
+            tab.addEventListener('click', () => {
+                // Remove active class from all tabs and contents
+                document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+                document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+                
+                // Add active class to clicked tab and corresponding content
+                tab.classList.add('active');
+                document.getElementById(tab.dataset.tab).classList.add('active');
+            });
+        });
+    </script>
+</body>
+</html>

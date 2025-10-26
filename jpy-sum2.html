@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Complete Kinematics Summary</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Times New Roman', serif;
+        }
+        
+        body {
+            background-color: #f8f9fa;
+            color: #333;
+            line-height: 1.7;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background-color: white;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        
+        header {
+            background: linear-gradient(to right, #1a237e, #283593);
+            color: white;
+            padding: 30px 40px;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        
+        h1 {
+            font-size: 2.4rem;
+            margin-bottom: 10px;
+            font-weight: 600;
+            text-align: center;
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            text-align: center;
+        }
+        
+        .nav-tabs {
+            display: flex;
+            background-color: #283593;
+            overflow-x: auto;
+        }
+        
+        .nav-tab {
+            padding: 16px 24px;
+            color: white;
+            cursor: pointer;
+            border-bottom: 3px solid transparent;
+            transition: all 0.3s;
+            white-space: nowrap;
+            font-weight: 500;
+        }
+        
+        .nav-tab:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+        
+        .nav-tab.active {
+            border-bottom: 3px solid #ffd54f;
+            background-color: rgba(255, 255, 255, 0.15);
+        }
+        
+        .content {
+            padding: 40px;
+        }
+        
+        .tab-content {
+            display: none;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        .section {
+            margin-bottom: 40px;
+            padding-bottom: 30px;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        
+        .section:last-child {
+            border-bottom: none;
+        }
+        
+        h2 {
+            color: #1a237e;
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #1a237e;
+        }
+        
+        h3 {
+            color: #283593;
+            font-size: 1.4rem;
+            margin: 25px 0 15px;
+        }
+        
+        h4 {
+            color: #3949ab;
+            font-size: 1.2rem;
+            margin: 20px 0 12px;
+        }
+        
+        p {
+            margin-bottom: 15px;
+            text-align: justify;
+        }
+        
+        .definition {
+            background-color: #f5f5f5;
+            border-left: 4px solid #1a237e;
+            padding: 15px 20px;
+            margin: 20px 0;
+            font-style: italic;
+        }
+        
+        .formula {
+            font-family: 'Cambria Math', serif;
+            background-color: #f0f4ff;
+            padding: 15px 20px;
+            margin: 20px 0;
+            border-radius: 5px;
+            border-left: 4px solid #283593;
+            font-size: 1.1rem;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.05);
+        }
+        
+        th {
+            background-color: #1a237e;
+            color: white;
+            text-align: left;
+            padding: 12px 15px;
+            font-weight: 600;
+        }
+        
+        td {
+            padding: 12px 15px;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        
+        tr:nth-child(even) {
+            background-color: #f8f9fa;
+        }
+        
+        .motion-types {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+            margin: 25px 0;
+        }
+        
+        .motion-card {
+            background-color: white;
+            border: 1px solid #e0e0e0;
+            border-radius: 5px;
+            padding: 20px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+        }
+        
+        .motion-title {
+            font-weight: bold;
+            color: #1a237e;
+            margin-bottom: 15px;
+            font-size: 1.2rem;
+            text-align: center;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        
+        .variable {
+            font-family: 'Cambria Math', serif;
+            font-weight: bold;
+            color: #d32f2f;
+        }
+        
+        .important-points {
+            background-color: #fff8e1;
+            border-left: 4px solid #ffa000;
+            padding: 20px;
+            margin: 25px 0;
+            border-radius: 0 5px 5px 0;
+        }
+        
+        .important-points h4 {
+            color: #ff6f00;
+            margin-top: 0;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 25px;
+            background-color: #1a237e;
+            color: white;
+            margin-top: 40px;
+        }
+        
+        @media (max-width: 768px) {
+            .content {
+                padding: 20px;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .motion-types {
+                grid-template-columns: 1fr;
+            }
+            
+            .nav-tabs {
+                flex-wrap: wrap;
+            }
+            
+            .nav-tab {
+                flex: 1;
+                min-width: 120px;
+                text-align: center;
+            }
+        }
+        
+        .two-column {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+        
+        @media (max-width: 992px) {
+            .two-column {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Complete Kinematics Summary</h1>
+            <p class="subtitle">Motion, Velocity, Acceleration, Projectile Motion, and Circular Motion</p>
+        </header>
+        
+        <div class="nav-tabs">
+            <div class="nav-tab active" data-tab="basic">Basic Concepts</div>
+            <div class="nav-tab" data-tab="motion">Types of Motion</div>
+            <div class="nav-tab" data-tab="kinematics">Kinematics Equations</div>
+            <div class="nav-tab" data-tab="projectile">Projectile Motion</div>
+            <div class="nav-tab" data-tab="circular">Circular Motion</div>
+        </div>
+        
+        <div class="content">
+            <!-- Basic Concepts Tab -->
+            <div class="tab-content active" id="basic">
+                <section class="section">
+                    <h2>1. Basic Kinematics Concepts</h2>
+                    
+                    <h3>1.1 Displacement</h3>
+                    <div class="definition">
+                        <p>The <strong>displacement</strong> of a particle is defined as the difference between its final position and its initial position. We represent the displacement as \(\Delta x\).</p>
+                    </div>
+                    <div class="formula">
+                        \[\Delta x = x_f - x_i\]
+                    </div>
+                    <p>The subscripts \(i\) and \(f\) refer to the <em>initial</em> and <em>final</em> positions.</p>
+                    
+                    <h3>1.2 Average Velocity and Average Speed</h3>
+                    <div class="definition">
+                        <p>The <em>average velocity</em> of an object travelling along the \(x-\)axis is defined as the ratio of its displacement to the time taken for that displacement.</p>
+                    </div>
+                    <div class="formula">
+                        \[v_{av} = \frac{\Delta x}{\Delta t} = \frac{x_f - x_i}{t_f - t_i}\]
+                    </div>
+                    
+                    <h3>1.3 Average Acceleration</h3>
+                    <div class="definition">
+                        <p>Average acceleration is defined as the ratio of the change in velocity to the time taken.</p>
+                    </div>
+                    <div class="formula">
+                        \[a_{av} = \frac{\Delta v}{\Delta t} = \frac{v_f - v_i}{t_f - t_i}\]
+                    </div>
+                    
+                    <h3>1.4 Instantaneous Velocity</h3>
+                    <div class="definition">
+                        <p>The magnitude of instantaneous velocity at a given instant is called instantaneous velocity at that instant.</p>
+                    </div>
+                    <div class="formula">
+                        \[v(t) = \lim_{\Delta t \to 0} \frac{\Delta x}{\Delta t}\]
+                    </div>
+                    <p>The <em>instantaneous velocity function</em> is the derivative with respect to the time of the displacement function.</p>
+                    <div class="formula">
+                        \[v(t) = \frac{dx(t)}{dt}\]
+                    </div>
+                    
+                    <h3>1.5 Instantaneous Acceleration</h3>
+                    <div class="definition">
+                        <p>Instantaneous acceleration is defined analogous to the method for defining instantaneous velocity. That is, instantaneous acceleration is the value approached by the average acceleration as the time interval for the measurement becomes closer and closer to zero.</p>
+                    </div>
+                    <p>The <em>Instantaneous acceleration</em> function is the derivative with respect to time of the velocity function.</p>
+                    <div class="formula">
+                        \[a(t) = \frac{dv(t)}{dt}\]
+                    </div>
+                </section>
+            </div>
+            
+            <!-- Types of Motion Tab -->
+            <div class="tab-content" id="motion">
+                <section class="section">
+                    <h2>2. Types of Motion</h2>
+                    
+                    <div class="motion-types">
+                        <div class="motion-card">
+                            <div class="motion-title">1. At Rest</div>
+                            <table>
+                                <tr>
+                                    <th>Quantity</th>
+                                    <th>Value</th>
+                                </tr>
+                                <tr>
+                                    <td>Displacement (\(x\))</td>
+                                    <td>\(c\) (constant)</td>
+                                </tr>
+                                <tr>
+                                    <td>Velocity (\(v\))</td>
+                                    <td>\(0\)</td>
+                                </tr>
+                                <tr>
+                                    <td>Acceleration (\(a\))</td>
+                                    <td>\(0\)</td>
+                                </tr>
+                            </table>
+                        </div>
+                        
+                        <div class="motion-card">
+                            <div class="motion-title">2. Motion with Constant Velocity</div>
+                            <table>
+                                <tr>
+                                    <th>Quantity</th>
+                                    <th>Value</th>
+                                </tr>
+                                <tr>
+                                    <td>Displacement (\(x\))</td>
+                                    <td>\(x = v_0 t + x_0\)</td>
+                                </tr>
+                                <tr>
+                                    <td>Velocity (\(v\))</td>
+                                    <td>\(v_0\) (constant)</td>
+                                </tr>
+                                <tr>
+                                    <td>Acceleration (\(a\))</td>
+                                    <td>\(0\)</td>
+                                </tr>
+                            </table>
+                        </div>
+                        
+                        <div class="motion-card">
+                            <div class="motion-title">3. Motion with Constant Acceleration</div>
+                            <table>
+                                <tr>
+                                    <th>Quantity</th>
+                                    <th>Value</th>
+                                </tr>
+                                <tr>
+                                    <td>Displacement (\(x\))</td>
+                                    <td>\(x = x_0 + v_0 t + \frac{1}{2} a_0 t^2\)</td>
+                                </tr>
+                                <tr>
+                                    <td>Velocity (\(v\))</td>
+                                    <td>\(v = v_0 + a_0 t\)</td>
+                                </tr>
+                                <tr>
+                                    <td>Acceleration (\(a\))</td>
+                                    <td>\(a_0\) (constant)</td>
+                                </tr>
+                            </table>
+                        </div>
+                        
+                        <div class="motion-card">
+                            <div class="motion-title">4. Motion with Constant Deceleration</div>
+                            <table>
+                                <tr>
+                                    <th>Quantity</th>
+                                    <th>Value</th>
+                                </tr>
+                                <tr>
+                                    <td>Displacement (\(x\))</td>
+                                    <td>\(x = x_0 + v_0 t - \frac{1}{2} a_0 t^2\)</td>
+                                </tr>
+                                <tr>
+                                    <td>Velocity (\(v\))</td>
+                                    <td>\(v = v_0 - a_0 t\)</td>
+                                </tr>
+                                <tr>
+                                    <td>Acceleration (\(a\))</td>
+                                    <td>\(-a_0\) (constant)</td>
+                                </tr>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+            </div>
+            
+            <!-- Kinematics Equations Tab -->
+            <div class="tab-content" id="kinematics">
+                <section class="section">
+                    <h2>3. Motion with Constant Acceleration</h2>
+                    
+                    <div class="definition">
+                        <p>The <em>equations of kinematics</em> for motion with constant acceleration are summarized as:</p>
+                    </div>
+                    
+                    <div class="formula">
+                        \[v = v_0 + at\]
+                    </div>
+                    <div class="formula">
+                        \[x = x_0 + v_0 t + \frac{1}{2} at^2\]
+                    </div>
+                    <div class="formula">
+                        \[v^2 = v_0^2 + 2a(x - x_0)\]
+                    </div>
+                    <div class="formula">
+                        \[x = x_0 + \frac{1}{2}(v_0 + v)t\]
+                    </div>
+                    
+                    <p>Where,</p>
+                    <ul>
+                        <li>\( x_0 \) = Initial position coordinate</li>
+                        <li>\( x \) = Final position coordinate</li>
+                        <li>\( v_0 \) = Initial velocity</li>
+                        <li>\( v \) = Final velocity</li>
+                        <li>\( a \) = Acceleration (constant)</li>
+                        <li>\( t \) = Elapsed time</li>
+                    </ul>
+                    
+                    <h3>3.1 Free Fall</h3>
+                    <div class="definition">
+                        <p>Motion that occurs solely under the influence of gravity is called <em>free fall</em>.</p>
+                    </div>
+                    
+                    <p>The <em>equations of kinematics</em> may be modified for free fall as:</p>
+                    
+                    <div class="formula">
+                        \[v = v_0 - gt\]
+                    </div>
+                    <div class="formula">
+                        \[y = y_0 + \frac{1}{2}(v_0 + v)t\]
+                    </div>
+                    <div class="formula">
+                        \[y = y_0 + v_0 t - \frac{1}{2}gt^2\]
+                    </div>
+                    <div class="formula">
+                        \[v^2 = v_0^2 - 2g(y - y_0)\]
+                    </div>
+                    
+                    <div class="important-points">
+                        <h4>Note:</h4>
+                        <p>The signs of \( v \) and \( v_0 \) are determined by their directions relative to the chosen \( +y \) axis.</p>
+                    </div>
+                    
+                    <h3>3.2 Two-Dimensional Motion</h3>
+                    <p>For <em>two-dimensional motion</em> in the plane, the \( x \) and \( y \) components of these equations are:</p>
+                    
+                    <div class="two-column">
+                        <div>
+                            <h4>X-Components:</h4>
+                            <div class="formula">
+                                \[v_x = v_{0x} + a_x t\]
+                            </div>
+                            <div class="formula">
+                                \[x = x_0 + v_{0x} t + \frac{1}{2} a_x t^2\]
+                            </div>
+                            <div class="formula">
+                                \[x = x_0 + \frac{1}{2} (v_{0x} + v_x) t\]
+                            </div>
+                            <div class="formula">
+                                \[v_x^2 = v_{0x}^2 + 2a_x (x - x_0)\]
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <h4>Y-Components:</h4>
+                            <div class="formula">
+                                \[v_y = v_{0y} + a_y t\]
+                            </div>
+                            <div class="formula">
+                                \[y = y_0 + v_{0y} t + \frac{1}{2} a_y t^2\]
+                            </div>
+                            <div class="formula">
+                                \[y = y_0 + \frac{1}{2} (v_{0y} + v_y) t\]
+                            </div>
+                            <div class="formula">
+                                \[v_y^2 = v_{0y}^2 + 2a_y (y - y_0)\]
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+            
+            <!-- Projectile Motion Tab -->
+            <div class="tab-content" id="projectile">
+                <section class="section">
+                    <h2>4. Projectile Motion</h2>
+                    
+                    <div class="definition">
+                        <p>A projectile motion near the surface of the earth consists of two independent motions, a <em>horizontal motion at constant speed and a vertical one subject to the acceleration due to gravity</em>.</p>
+                    </div>
+                    
+                    <h3>4.1 Equations of Kinematics for Projectile Motion</h3>
+                    
+                    <div class="formula">
+                        \[x = v_{0x} t \quad \text{(Horizontal motion)}\]
+                    </div>
+                    <div class="formula">
+                        \[v_y = v_{0y} - gt \quad \text{(Vertical velocity)}\]
+                    </div>
+                    <div class="formula">
+                        \[y = y_0 + v_{0y} t - \frac{1}{2}gt^2 \quad \text{(Vertical position)}\]
+                    </div>
+                    <div class="formula">
+                        \[v_y^2 = v_{0y}^2 - 2g(y - y_0) \quad \text{(Vertical motion equation)}\]
+                    </div>
+                    
+                    <h3>4.2 Important Projectile Motion Parameters</h3>
+                    
+                    <div class="important-points">
+                        <h4>1. Time of Flight</h4>
+                        <div class="formula">
+                            \[T = \frac{2v_0 \sin \theta}{g}\]
+                        </div>
+                        
+                        <h4>2. Horizontal Range</h4>
+                        <div class="formula">
+                            \[R = \frac{v_0^2 \sin 2\theta}{g}\]
+                        </div>
+                        
+                        <h4>3. Maximum Height</h4>
+                        <div class="formula">
+                            \[H = \frac{v_0^2 \sin^2 \theta}{2g}\]
+                        </div>
+                        
+                        <h4>4. Trajectory Equation</h4>
+                        <div class="formula">
+                            \[y = x \tan \theta - \frac{1}{2} \frac{g}{(v_0 \cos \theta)^2} x^2\]
+                        </div>
+                        <p>The <em>trajectory</em> of a projectile is a parabola.</p>
+                    </div>
+                </section>
+            </div>
+            
+            <!-- Circular Motion Tab -->
+            <div class="tab-content" id="circular">
+                <section class="section">
+                    <h2>5. Circular Motion</h2>
+                    
+                    <div class="definition">
+                        <p>Let us consider a particle which moves in a circular path of radius \( r \) and constant speed \( v \).</p>
+                    </div>
+                    
+                    <h3>5.1 Angular Speed</h3>
+                    <div class="formula">
+                        \[\omega = \frac{v}{r}\]
+                    </div>
+                    
+                    <h3>5.2 Centripetal Acceleration</h3>
+                    <div class="formula">
+                        \[a = \frac{\Delta v}{\Delta t} = \frac{v^2}{r}\]
+                    </div>
+                    
+                    <h3>5.3 Tangential and Normal Components of Acceleration</h3>
+                    <div class="important-points">
+                        <h4>Key Points:</h4>
+                        <ol>
+                            <li>The <em>velocity vector</em> is always <em>tangential</em> to the path.</li>
+                            <li>The <em>acceleration vector</em> may have two components: one tangential to the path and one perpendicular to the path.
+                                <ul>
+                                    <li>The component of the acceleration parallel to the path is due to a change in speed. When the speed is increasing, the tangential component \( a_t \) points in the <em>same direction</em> as the velocity; when the speed is decreasing, the tangential component points <em>opposite</em> to the velocity.</li>
+                                    <li>When the path of an object curves, there is a component of the acceleration perpendicular to the velocity. This component of the acceleration \( a_c \) points toward the inside of the curve.</li>
+                                </ul>
+                            </li>
+                            <li>The <em>total acceleration</em> is the vector sum of the <em>tangential</em> and <em>centripetal</em> components.</li>
+                        </ol>
+                    </div>
+                </section>
+            </div>
+        </div>
+        
+        <footer>
+            <p>Complete Kinematics Summary | Based on JEE Main Physics Revision Notes</p>
+        </footer>
+    </div>
+
+    <script>
+        // Tab navigation
+        document.querySelectorAll('.nav-tab').forEach(tab => {
+            tab.addEventListener('click', () => {
+                // Remove active class from all tabs and contents
+                document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+                document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+                
+                // Add active class to clicked tab and corresponding content
+                tab.classList.add('active');
+                document.getElementById(tab.dataset.tab).classList.add('active');
+            });
+        });
+        
+        // Render MathJax equations
+        // In a real implementation, you would include MathJax library
+        // For this example, we'll just use the LaTeX formatting as is
+    </script>
+</body>
+</html>
